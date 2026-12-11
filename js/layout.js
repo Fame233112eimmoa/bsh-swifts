@@ -117,6 +117,10 @@ export function initLayout() {
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") setOpen(false);
     });
+    // Close the dropdown when tapping anywhere outside the header.
+    document.addEventListener("click", (e) => {
+      if (header.classList.contains("is-open") && !header.contains(e.target)) setOpen(false);
+    });
 
     // Light shadow once scrolled. On the homepage, use the dark glass look
     // while the header is still over the hero photo.

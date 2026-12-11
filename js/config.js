@@ -14,7 +14,7 @@ export const BRAND = {
   nameBold: "BSH",
   nameRegular: "Swifts",
   tagline: "Worldwide delivery, door to door.",
-  supportEmail: "support@example.com",
+  supportEmail: "bhsswifts@outlook.com",
   supportPhone: "+1 (000) 000-0000",
   supportHours: "Support available 24 hours a day, 7 days a week",
   year: new Date().getFullYear(),

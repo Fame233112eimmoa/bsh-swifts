@@ -815,7 +815,7 @@ img {
 .site-header:not(.is-open) .logo-word {
   text-shadow: 0 1px 8px rgba(0, 0, 0, 0.25);
 }
-@media (min-width: 880px) {
+@media (min-width: 760px) {
   .site-header .logo-mark {
     width: 42px;
     height: 42px;
@@ -827,7 +827,7 @@ img {
 .site-header:not(.is-open) .nav-toggle:hover {
   background: rgba(255, 255, 255, 0.12);
 }
-@media (min-width: 880px) {
+@media (min-width: 760px) {
   .site-header .nav-links a {
     color: rgba(255, 255, 255, 0.86);
   }
@@ -989,7 +989,7 @@ body.nav-open {
   min-height: 48px;
 }
 
-@media (min-width: 880px) {
+@media (min-width: 760px) {
   .nav-toggle {
     display: none;
   }
@@ -3072,7 +3072,7 @@ body::before {
   -webkit-backdrop-filter: var(--glass-blur);
   backdrop-filter: var(--glass-blur);
 }
-@media (min-width: 880px) {
+@media (min-width: 760px) {
   .nav-menu {
     background: transparent;
     -webkit-backdrop-filter: none;
@@ -3869,4 +3869,397 @@ body.has-chatw .toast-region {
   margin-top: 4px;
   font-size: var(--text-xs);
   color: var(--ash-mid);
+}
+
+/* Login and sign up: compact card ========================================= */
+.auth-main {
+  padding: var(--space-3) var(--space-2) var(--space-6);
+}
+@media (min-width: 640px) {
+  .auth-main {
+    padding-top: var(--space-5);
+  }
+}
+.auth-card {
+  max-width: 400px;
+  padding: var(--space-3) 20px;
+}
+@media (min-width: 640px) {
+  .auth-card {
+    padding: 28px 32px;
+  }
+}
+.auth-card h1 {
+  font-size: 1.5rem;
+  margin-bottom: 4px;
+}
+.auth-sub {
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+.auth-card .field {
+  margin-bottom: 14px;
+  gap: 6px;
+}
+.auth-card .label {
+  font-size: var(--text-sm);
+}
+.auth-card .input {
+  min-height: 44px;
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+.auth-card .btn--lg {
+  min-height: 46px;
+}
+.auth-card .divider {
+  margin: 16px 0;
+}
+.auth-card .field-hint,
+.auth-card .password-meter {
+  margin-top: 0;
+}
+.auth-card form .btn--block[type="submit"] {
+  margin-top: 6px;
+}
+.auth-foot {
+  margin-top: 16px;
+}
+.auth-foot + .auth-foot {
+  margin-top: 6px;
+}
+
+/* Header: compact dropdown menu on small screens ========================== */
+/* The header keeps its glass look while the menu is open */
+.site-header.is-open::before {
+  background: rgba(46, 49, 52, 0.46);
+}
+.site-header.is-open.is-over-hero::before {
+  background: rgba(46, 49, 52, 0.22);
+}
+.site-header.is-open {
+  box-shadow: none;
+}
+.site-header.is-open .logo,
+.site-header.is-open .nav-toggle {
+  color: #fff;
+}
+.site-header.is-open .nav-toggle {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+@media (max-width: 759px) {
+  /* A small dark glass card under the menu button, not a full-screen panel */
+  .nav-menu {
+    top: calc(var(--header-h) + 8px);
+    left: auto;
+    right: 12px;
+    bottom: auto;
+    width: min(280px, calc(100vw - 24px));
+    max-height: calc(100vh - var(--header-h) - 24px);
+    padding: 8px;
+    gap: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 16px;
+    background: rgba(46, 49, 52, 0.88);
+    -webkit-backdrop-filter: blur(32px) saturate(180%);
+    backdrop-filter: blur(32px) saturate(180%);
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.28);
+    transform: translateY(-6px) scale(0.98);
+    transform-origin: top right;
+  }
+  .nav-links a {
+    padding: 11px 12px;
+    font-size: var(--text-base);
+    font-weight: 500;
+    color: #fff;
+    border: 0;
+    border-radius: 10px;
+  }
+  .nav-links a:hover,
+  .nav-links a:focus-visible {
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+  }
+  .nav-auth {
+    flex-direction: row;
+    gap: 8px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+  }
+  .nav-auth .btn {
+    flex: 1;
+    min-height: 42px;
+    padding: 0 12px;
+  }
+  .nav-auth .btn--ghost,
+  .nav-auth .btn--secondary {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: transparent;
+    color: #fff;
+    box-shadow: none;
+  }
+  .nav-auth .btn--ghost:hover,
+  .nav-auth .btn--secondary:hover {
+    background: rgba(255, 255, 255, 0.2);
+    color: #fff;
+  }
+  /* The page behind stays usable; no scroll lock */
+  body.nav-open {
+    overflow: auto;
+  }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  @media (max-width: 759px) {
+    .nav-menu {
+      background: rgba(46, 49, 52, 0.97);
+    }
+  }
+}
+
+/* Desktop nav between 760px and 1000px: slightly tighter so everything fits */
+@media (min-width: 760px) and (max-width: 999px) {
+  .nav {
+    gap: var(--space-2);
+  }
+  .nav-links {
+    margin-left: var(--space-1);
+    gap: 0;
+  }
+  .nav-links a {
+    padding: 8px 10px;
+  }
+  .site-header .logo-mark {
+    width: 38px;
+    height: 38px;
+  }
+  .site-header .logo-word {
+    font-size: 1.375rem;
+  }
+}
+
+/* ==========================================================================
+   18. Liquid glass (iOS 26 style)
+   Clear, lightly blurred glass over a vivid backdrop, with a bright rim light
+   on the edges, a soft top sheen and an inner glow. Applied on top of the
+   glass theme above. Remove this section to go back to the frosted look.
+   ========================================================================== */
+:root {
+  --lg-blur: blur(18px) saturate(140%) brightness(1.08);
+  --lg-fill: linear-gradient(
+      160deg,
+      rgba(255, 255, 255, 0.7) 0%,
+      rgba(255, 255, 255, 0.5) 45%,
+      rgba(255, 255, 255, 0.58) 100%
+    );
+  --lg-fill-strong: linear-gradient(160deg, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0.62) 100%);
+  --lg-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.95), inset 0 -1px 1px rgba(255, 255, 255, 0.35),
+    inset 0 0 24px rgba(255, 255, 255, 0.28), 0 2px 6px rgba(20, 30, 40, 0.06), 0 18px 44px rgba(20, 30, 40, 0.16);
+  --lg-rim: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(255, 255, 255, 0.25) 30%,
+    rgba(255, 255, 255, 0.1) 55%,
+    rgba(255, 255, 255, 0.55) 85%,
+    rgba(255, 255, 255, 0.9) 100%
+  );
+  --glass-blur: var(--lg-blur);
+}
+
+/* Vivid, only lightly softened backdrop so the glass has something to bend */
+body::before {
+  background: linear-gradient(180deg, rgba(240, 245, 248, 0.34) 0%, rgba(236, 242, 246, 0.5) 100%),
+    radial-gradient(120% 80% at 0% 0%, rgba(196, 223, 58, 0.14), transparent 60%),
+    url("/assets/liquid-bg.jpg") center / cover no-repeat;
+}
+
+/* Glass surfaces */
+.card,
+.service-card,
+.support-card,
+.shipment-card,
+.why-item,
+.guide-card,
+.faq-list,
+.how-step--photo,
+.stat-card,
+.form-section,
+.panel,
+.inbox,
+.chatw-panel,
+.modal {
+  background: var(--lg-fill);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: var(--lg-shadow);
+  -webkit-backdrop-filter: var(--lg-blur);
+  backdrop-filter: var(--lg-blur);
+}
+.service-card:hover,
+.shipment-card:hover,
+a.stat-card:hover {
+  background: var(--lg-fill-strong);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 1), inset 0 0 28px rgba(255, 255, 255, 0.4),
+    0 4px 10px rgba(20, 30, 40, 0.08), 0 24px 56px rgba(20, 30, 40, 0.2);
+}
+
+/* Rim light: a 1px gradient edge, brightest at the top left and bottom right */
+.card,
+.service-card,
+.support-card,
+.shipment-card,
+.why-item,
+.guide-card,
+.faq-list,
+.stat-card,
+.form-section,
+.panel,
+.inbox {
+  position: relative;
+}
+.card::after,
+.service-card::after,
+.support-card::after,
+.shipment-card::after,
+.why-item::after,
+.guide-card::after,
+.faq-list::after,
+.how-step--photo::after,
+.stat-card::after,
+.form-section::after,
+.panel::after,
+.inbox::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: var(--lg-rim);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Inner panels: clearer glass nested in glass */
+.route,
+.copy-field,
+.chatw-card,
+.chatw-row--in .chatw-bubble,
+.inbox-msg--in .inbox-bubble {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.45));
+  border-color: rgba(255, 255, 255, 0.7);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.9), 0 1px 3px rgba(20, 30, 40, 0.06);
+}
+
+/* Glass pills: hub list, tabs, chips, secondary buttons */
+.hub-list li,
+.hub-tabs,
+.chatw-chip:not(.chatw-chip--primary),
+.btn--secondary,
+.btn--google,
+.icon-btn--bordered {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.44));
+  border-color: rgba(255, 255, 255, 0.75);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.95), 0 2px 8px rgba(20, 30, 40, 0.08);
+  -webkit-backdrop-filter: var(--lg-blur);
+  backdrop-filter: var(--lg-blur);
+}
+.btn--secondary:hover:not(:disabled),
+.btn--google:hover:not(:disabled) {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.7));
+}
+
+/* Lemon buttons get a glossy top highlight */
+.btn--primary,
+.chatw-launcher,
+.chatw-send,
+.chatw-chip--primary {
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.38) 0%, rgba(255, 255, 255, 0) 55%);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.7), inset 0 -1px 2px rgba(90, 116, 16, 0.18),
+    0 6px 18px rgba(150, 180, 20, 0.28);
+}
+.chatw-launcher {
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.7), 0 2px 6px rgba(20, 30, 40, 0.12),
+    0 14px 34px rgba(20, 30, 40, 0.24);
+}
+
+/* Inputs: clear glass, solid on focus */
+.input,
+.select,
+.textarea,
+.chatw-input {
+  background-color: rgba(255, 255, 255, 0.62);
+  border-color: rgba(255, 255, 255, 0.8);
+  box-shadow: inset 0 1px 2px rgba(20, 30, 40, 0.06);
+}
+.input:focus,
+.select:focus,
+.textarea:focus,
+.chatw-input:focus {
+  background-color: rgba(255, 255, 255, 0.95);
+}
+
+/* Header and dark glass: clearer smoke with a light top edge */
+.site-header::before {
+  background: linear-gradient(180deg, rgba(46, 49, 52, 0.42), rgba(46, 49, 52, 0.32));
+  -webkit-backdrop-filter: blur(20px) saturate(200%);
+  backdrop-filter: blur(20px) saturate(200%);
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+.site-header.is-over-hero::before,
+.site-header.is-open.is-over-hero::before {
+  background: linear-gradient(180deg, rgba(46, 49, 52, 0.22), rgba(46, 49, 52, 0.12));
+}
+@media (max-width: 759px) {
+  .nav-menu {
+    background: linear-gradient(160deg, rgba(58, 62, 66, 0.78), rgba(46, 49, 52, 0.7));
+    -webkit-backdrop-filter: blur(20px) saturate(200%);
+    backdrop-filter: blur(20px) saturate(200%);
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.22), 0 18px 48px rgba(0, 0, 0, 0.3);
+  }
+}
+.chatw-head {
+  background: linear-gradient(180deg, rgba(46, 49, 52, 0.82), rgba(46, 49, 52, 0.72));
+}
+
+/* Without backdrop-filter, fall back to firm surfaces so text stays readable */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .card,
+  .service-card,
+  .support-card,
+  .shipment-card,
+  .why-item,
+  .guide-card,
+  .faq-list,
+  .stat-card,
+  .form-section,
+  .panel,
+  .inbox,
+  .chatw-panel,
+  .modal {
+    background: rgba(255, 255, 255, 0.9);
+  }
+}
+
+/* Header buttons keep their smoky glass look (not the light pill style) */
+.site-header .nav-auth .btn--secondary,
+.site-header .nav-auth .btn--ghost {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #fff;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.25);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.site-header .nav-auth .btn--ghost {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+.site-header .nav-auth .btn--secondary:hover,
+.site-header .nav-auth .btn--ghost:hover {
+  background: rgba(255, 255, 255, 0.22);
+  color: #fff;
 }

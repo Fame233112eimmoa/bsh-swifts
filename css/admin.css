@@ -1522,3 +1522,42 @@ a.stat-card:hover {
     margin-left: auto;
   }
 }
+
+/* 10. Liquid glass (matches section 18 of styles.css) ===================== */
+.stat-card,
+.form-section,
+.panel,
+.inbox {
+  background: var(--lg-fill);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: var(--lg-shadow);
+  -webkit-backdrop-filter: var(--lg-blur);
+  backdrop-filter: var(--lg-blur);
+}
+a.stat-card:hover {
+  background: var(--lg-fill-strong);
+}
+.sidebar,
+.admin-topbar {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.3));
+  -webkit-backdrop-filter: var(--lg-blur);
+  backdrop-filter: var(--lg-blur);
+}
+.sidebar {
+  box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.7);
+}
+.admin-topbar {
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.7);
+}
+.sidebar-nav a.is-active,
+.inbox-tabs button.is-active,
+.inbox-item.is-active {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.62));
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 1), 0 2px 8px rgba(20, 30, 40, 0.08);
+}
+.drawer {
+  background: linear-gradient(160deg, rgba(248, 250, 251, 0.72), rgba(238, 242, 244, 0.6));
+  -webkit-backdrop-filter: var(--lg-blur);
+  backdrop-filter: var(--lg-blur);
+  box-shadow: inset 1px 0 0 rgba(255, 255, 255, 0.85), -20px 0 60px rgba(20, 30, 40, 0.18);
+}
