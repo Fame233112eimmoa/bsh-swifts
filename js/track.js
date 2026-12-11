@@ -48,6 +48,7 @@ const state = {
   updates: [],
   updatesLoaded: false,
   signedIn: undefined, // undefined until Firebase restores the session
+  detailsOpen: false, // phones: "Shipment details" expanded
   shellRendered: false,
   displayedIndex: -1, // stage currently shown on the stepper
   stepTimers: [],
@@ -217,7 +218,7 @@ function renderShell() {
       </div>
     </section>
 
-    <section class="card card-pad" aria-labelledby="progress-title">
+    <section class="card card-pad progress-card" aria-labelledby="progress-title">
       <div class="card-head">
         <h2 class="card-title" id="progress-title">Progress</h2>
         <span class="live-pill">Live updates</span>
@@ -344,8 +345,19 @@ function renderSummary(s) {
       </div>
     </div>
 
-    <dl class="detail-grid">
-      <div><dt>${icon("calendar", { size: 14 })}${etaLabel}</dt><dd>${escapeHtml(etaValue)}</dd></div>
+    <div class="m-eta">
+      <span class="summary-label">${etaLabel}</span>
+      <strong>${escapeHtml(etaValue)}</strong>
+    </div>
+
+    ${miniProgressHtml(s)}
+
+    <button class="m-details-toggle" type="button" data-details-toggle aria-expanded="${state.detailsOpen}" aria-controls="detail-grid">
+      Shipment details ${icon("chevronDown", { size: 18 })}
+    </button>
+
+    <dl class="detail-grid${state.detailsOpen ? " is-open" : ""}" id="detail-grid">
+      <div class="detail-eta"><dt>${icon("calendar", { size: 14 })}${etaLabel}</dt><dd>${escapeHtml(etaValue)}</dd></div>
       <div><dt>${icon("plane", { size: 14 })}Service</dt><dd>${escapeHtml(s.serviceType || "")}</dd></div>
       <div><dt>${icon("weight", { size: 14 })}Weight</dt><dd>${escapeHtml(formatWeight(s.weightKg) || "Not set")}</dd></div>
       <div><dt>${icon("mapPin", { size: 14 })}Current location</dt><dd>${escapeHtml(s.currentLocation || "Not available")}</dd></div>
@@ -355,7 +367,7 @@ function renderSummary(s) {
 
     <div class="summary-actions">
       <button class="btn btn--secondary btn--sm" type="button" data-share>${icon("share", { size: 18 })}Share tracking</button>
-      <button class="btn btn--ghost btn--sm" type="button" data-copy-id>${icon("copy", { size: 18 })}Copy number</button>
+      <button class="btn btn--ghost btn--sm copy-number-btn" type="button" data-copy-id>${icon("copy", { size: 18 })}Copy number</button>
     </div>`;
 
   main.querySelectorAll("[data-copy-id]").forEach((btn) =>
@@ -365,6 +377,35 @@ function renderSummary(s) {
     })
   );
   main.querySelector("[data-share]").addEventListener("click", shareTracking);
+
+  const toggle = main.querySelector("[data-details-toggle]");
+  toggle.addEventListener("click", () => {
+    state.detailsOpen = !state.detailsOpen;
+    toggle.setAttribute("aria-expanded", String(state.detailsOpen));
+    main.querySelector("#detail-grid").classList.toggle("is-open", state.detailsOpen);
+  });
+}
+
+/* Phones: one slim progress bar instead of the full stepper. */
+function miniProgressHtml(s) {
+  const total = STATUS_STAGES.length;
+  const idx = progressIndex(s.currentStatus, state.updates);
+  const delivered = s.currentStatus === "Delivered";
+  const pct = Math.round((idx / (total - 1)) * 100);
+  const remaining = total - 1 - idx;
+  const note = delivered
+    ? "Delivery complete"
+    : `${remaining} ${remaining === 1 ? "stage" : "stages"} to go`;
+  return `
+    <div class="m-progress${isException(s.currentStatus) ? " is-warning" : ""}${delivered ? " is-done" : ""}">
+      <div class="m-progress-text">
+        <span>Step ${idx + 1} of ${total}: <strong>${escapeHtml(STATUS_STAGES[idx])}</strong></span>
+        <span class="muted">${note}</span>
+      </div>
+      <div class="m-progress-bar" role="progressbar" aria-valuemin="1" aria-valuemax="${total}" aria-valuenow="${idx + 1}" aria-label="Delivery progress">
+        <span style="width: ${Math.max(pct, 4)}%"></span>
+      </div>
+    </div>`;
 }
 
 async function shareTracking() {

@@ -4292,3 +4292,189 @@ a.stat-card:hover {
   background: rgba(255, 255, 255, 0.22);
   color: #fff;
 }
+
+/* Tracking page on phones: simplified ===================================== */
+.m-eta,
+.m-progress,
+.m-details-toggle {
+  display: none;
+}
+@media (max-width: 639px) {
+  /* Status and number on one compact row */
+  .track-page .summary-top {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: 6px;
+    padding-bottom: 12px;
+    margin-bottom: 12px;
+  }
+  .track-page .summary-status {
+    order: -1;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .track-page .summary-top .summary-label {
+    display: none;
+  }
+  .track-page .summary-status .badge {
+    font-size: var(--text-xs);
+    padding: 4px 10px;
+  }
+  .track-page .summary-status .muted {
+    font-size: 0.6875rem !important;
+  }
+  .track-page .summary-id {
+    font-size: var(--text-base);
+  }
+  .track-page .summary-id .icon-btn {
+    width: 32px;
+    height: 32px;
+  }
+
+  /* Big delivery date */
+  .m-eta {
+    display: block;
+    margin-bottom: 12px;
+  }
+  .m-eta strong {
+    display: block;
+    font-size: 1.375rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+  }
+
+  /* Route on one line: From hub -> To hub */
+  .track-page .route {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    margin-bottom: 14px;
+    font-size: var(--text-sm);
+  }
+  .track-page .route .summary-label,
+  .track-page .route-end span {
+    display: none;
+  }
+  .track-page .route-end {
+    min-width: 0;
+    flex: 1 1 0;
+  }
+  .track-page .route-end strong {
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: var(--text-sm);
+  }
+  .track-page .route-end--dest {
+    text-align: right;
+  }
+  .track-page .route-line {
+    flex: none;
+    flex-direction: row;
+    transform: none;
+  }
+  .track-page .route-line::before,
+  .track-page .route-line::after {
+    display: none;
+  }
+  .track-page .route-line svg {
+    transform: none;
+  }
+
+  /* Slim progress bar replaces the 7-step list */
+  .m-progress {
+    display: block;
+    margin-bottom: 14px;
+  }
+  .m-progress-text {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    font-size: var(--text-sm);
+    margin-bottom: 8px;
+  }
+  .m-progress-text .muted {
+    font-size: var(--text-xs);
+    white-space: nowrap;
+  }
+  .m-progress-bar {
+    height: 8px;
+    border-radius: 99px;
+    background: rgba(46, 49, 52, 0.1);
+    overflow: hidden;
+  }
+  .m-progress-bar span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--lemon), var(--lemon-hover));
+    transition: width var(--dur-slow) var(--ease-out);
+  }
+  .m-progress.is-warning .m-progress-bar span {
+    background: #e0a43a;
+  }
+  .m-progress.is-done .m-progress-bar span {
+    background: var(--lime-deep);
+  }
+  .progress-card {
+    display: none;
+  }
+
+  /* Details folded away behind one button */
+  .m-details-toggle {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 0;
+    border: 0;
+    border-top: 1px solid var(--color-border);
+    background: none;
+    font: inherit;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--ash-dark);
+    cursor: pointer;
+  }
+  .m-details-toggle svg {
+    transition: transform var(--dur) var(--ease-out);
+  }
+  .m-details-toggle[aria-expanded="true"] svg {
+    transform: rotate(180deg);
+  }
+  .track-page .detail-grid {
+    display: none;
+    padding-top: 4px;
+  }
+  .track-page .detail-grid.is-open {
+    display: grid;
+  }
+  .track-page .detail-grid .detail-eta {
+    display: none;
+  }
+
+  /* One action: share. The copy icon sits next to the number. */
+  .track-page .copy-number-btn {
+    display: none;
+  }
+  .track-page .summary-actions {
+    margin-top: 8px;
+    padding-top: 12px;
+  }
+  .track-page .summary-actions .btn {
+    flex: 1;
+  }
+}
+@media (max-width: 639px) {
+  .track-page .summary-status .muted {
+    text-align: right;
+    line-height: 1.35;
+  }
+}
