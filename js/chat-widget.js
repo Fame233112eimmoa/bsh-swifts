@@ -85,7 +85,7 @@ export function initChatWidget() {
       <div class="chatw-body" data-chatw-body="team" role="log" aria-live="polite" aria-label="Conversation with our team" hidden></div>
       <form class="chatw-composer" data-chatw-form novalidate>
         <label class="visually-hidden" for="chatw-input">Message</label>
-        <textarea class="chatw-input" id="chatw-input" rows="1" maxlength="${MAX_MESSAGE}" placeholder="Type a question or tracking number" autocomplete="off"></textarea>
+        <textarea class="chatw-input" id="chatw-input" rows="1" maxlength="${MAX_MESSAGE}" placeholder="Question or tracking number" autocomplete="off"></textarea>
         <button class="chatw-send" type="submit" aria-label="Send">${icon("send", { size: 18 })}</button>
       </form>
     </section>
@@ -181,7 +181,7 @@ function setView(view) {
   el.team.hidden = !team;
   el.back.hidden = !team;
   el.sub.textContent = team ? BRAND.supportHours : "Instant answers, any time";
-  el.input.placeholder = team ? "Write a message" : "Type a question or tracking number";
+  el.input.placeholder = team ? "Write a message" : "Question or tracking number";
   if (team) {
     watchMessages();
     renderTeam();

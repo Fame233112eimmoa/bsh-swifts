@@ -3596,22 +3596,51 @@ body.has-chatw .toast-region {
   bottom: 88px;
 }
 
-/* Phones: the panel becomes a sheet that fills most of the screen */
+/* Phones: a mini chat box floating above the button, not a full-screen sheet */
 @media (max-width: 599px) {
   .chatw {
-    right: 16px;
-    bottom: 16px;
+    right: 12px;
+    bottom: 12px;
+    gap: 10px;
   }
-  .chatw.is-open .chatw-launcher {
-    display: none;
+  .chatw-launcher {
+    width: 52px;
+    height: 52px;
   }
   .chatw-panel {
-    position: fixed;
-    inset: auto 0 0 0;
-    width: 100%;
-    height: 88vh;
-    height: 88dvh;
-    border-radius: 18px 18px 0 0;
+    width: min(340px, calc(100vw - 24px));
+    height: min(460px, calc(100vh - 150px));
+    height: min(460px, calc(100dvh - 150px));
+    border-radius: 18px;
+  }
+  .chatw-head {
+    padding: 10px 8px 10px 12px;
+  }
+  .chatw-avatar svg {
+    width: 28px;
+    height: 28px;
+  }
+  .chatw-body {
+    padding: 12px;
+    gap: 8px;
+  }
+  .chatw-bubble {
+    padding: 8px 12px;
+  }
+  .chatw-chip {
+    padding: 6px 10px;
+    font-size: var(--text-xs);
+  }
+  .chatw-composer {
+    padding: 8px;
+  }
+  .chatw-input {
+    min-height: 38px;
+    padding: 8px 10px;
+  }
+  .chatw-send {
+    width: 38px;
+    height: 38px;
   }
 }
 
