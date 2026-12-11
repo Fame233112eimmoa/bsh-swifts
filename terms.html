@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Terms of Service | BSH Swifts</title>
+  <meta name="description" content="Terms that apply to BSH Swifts shipping services and this website." />
+  <meta name="theme-color" content="#FFFFFF" />
+  <link rel="canonical" href="https://www.example.com/terms.html" />
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header id="site-header"></header>
+  <!-- Starter text only. Have this page reviewed by a legal professional before launch. -->
+  <main id="main" class="legal">
+    <div class="container container--narrow">
+      <span class="eyebrow">Legal</span>
+      <h1>Terms of Service</h1>
+      <p>These terms apply to your use of the BSH Swifts website and tracking service.</p>
+      <h2>Tracking information</h2>
+      <p>Tracking updates and estimated delivery dates are provided for information. Transit times can change because of customs, weather and other events outside our control.</p>
+      <h2>Shipments</h2>
+      <p>Senders are responsible for accurate addresses, complete customs information and for packaging items suitably. Prohibited and restricted items are not accepted.</p>
+      <h2>Accounts</h2>
+      <p>Keep your login details secure. You are responsible for activity on your account.</p>
+      <h2>Contact</h2>
+      <p>Questions about these terms: <a data-support-email href="#">support</a>.</p>
+    </div>
+  </main>
+  <footer id="site-footer"></footer>
+  <script type="module">
+    import { initLayout } from "/js/layout.js";
+    import { BRAND } from "/js/config.js";
+    initLayout();
+    document.querySelectorAll("[data-support-email]").forEach((a) => {
+      a.href = "mailto:" + BRAND.supportEmail;
+      a.textContent = BRAND.supportEmail;
+    });
+  </script>
+</body>
+</html>

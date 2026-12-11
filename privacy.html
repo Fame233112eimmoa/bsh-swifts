@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privacy Policy | BSH Swifts</title>
+  <meta name="description" content="How BSH Swifts collects, uses and protects personal information." />
+  <meta name="theme-color" content="#FFFFFF" />
+  <link rel="canonical" href="https://www.example.com/privacy.html" />
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header id="site-header"></header>
+  <!-- Starter text only. Have this page reviewed by a legal professional before launch. -->
+  <main id="main" class="legal">
+    <div class="container container--narrow">
+      <span class="eyebrow">Legal</span>
+      <h1>Privacy Policy</h1>
+      <p>This policy explains what information BSH Swifts collects when you ship with us or use this website, and how we use it.</p>
+      <h2>Information we collect</h2>
+      <p>To deliver a shipment we collect sender and receiver names, phone numbers, delivery addresses and package details. If you create an account we store your name, email address and the tracking numbers you look up.</p>
+      <h2>How we use it</h2>
+      <ul>
+        <li>To transport, clear and deliver shipments.</li>
+        <li>To show tracking information to people who have the tracking number.</li>
+        <li>To provide customer support.</li>
+      </ul>
+      <p>Public tracking pages show the receiver name, city and country, package description and status. Full addresses and phone numbers are never shown publicly.</p>
+      <h2>Your choices</h2>
+      <p>You can remove shipments from your tracking history at any time from My Shipments. To delete your account, contact support.</p>
+      <h2>Contact</h2>
+      <p>Questions about privacy: <a data-support-email href="#">support</a>.</p>
+    </div>
+  </main>
+  <footer id="site-footer"></footer>
+  <script type="module">
+    import { initLayout } from "/js/layout.js";
+    import { BRAND } from "/js/config.js";
+    initLayout();
+    document.querySelectorAll("[data-support-email]").forEach((a) => {
+      a.href = "mailto:" + BRAND.supportEmail;
+      a.textContent = BRAND.supportEmail;
+    });
+  </script>
+</body>
+</html>

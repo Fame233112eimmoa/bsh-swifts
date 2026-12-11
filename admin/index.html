@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Admin | BSH Swifts</title>
+  <meta name="theme-color" content="#FFFFFF" />
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/css/admin.css" />
+</head>
+<body class="admin-body">
+  <!-- Shown until the admin check finishes. Non-admins are redirected. -->
+  <div class="admin-gate" id="admin-gate" role="status" aria-live="polite">
+    <div class="admin-gate-inner">
+      <span class="skeleton" style="width: 40px; height: 40px; border-radius: 10px"></span>
+      <span class="skeleton skeleton-line" style="width: 160px; margin: 0"></span>
+      <span class="visually-hidden">Checking access</span>
+    </div>
+  </div>
+
+  <div class="admin-shell" id="admin-shell" hidden>
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Admin navigation">
+      <div class="sidebar-top">
+        <div id="sidebar-logo"></div>
+        <span class="admin-tag">Admin</span>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="#overview" data-view-link="overview"><span data-icon="dashboard"></span>Overview</a>
+        <a href="#create" data-view-link="create"><span data-icon="plus"></span>Create Shipment</a>
+        <a href="#shipments" data-view-link="shipments"><span data-icon="list"></span>All Shipments</a>
+        <a href="#messages" data-view-link="messages"><span data-icon="messageCircle"></span>Messages<span class="nav-count" id="messages-badge" hidden></span></a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-user">
+          <span class="sidebar-avatar" data-icon="user"></span>
+          <span class="sidebar-email" id="admin-email-label"></span>
+        </div>
+        <button class="sidebar-logout" type="button" id="admin-logout"><span data-icon="logOut"></span>Log out</button>
+      </div>
+    </aside>
+    <div class="sidebar-scrim" id="sidebar-scrim"></div>
+
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <button class="icon-btn admin-menu-btn" type="button" id="sidebar-toggle" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false"><span data-icon="menu"></span></button>
+        <h1 class="admin-title" id="view-title">Overview</h1>
+        <div class="admin-topbar-actions">
+          <a class="btn btn--primary btn--sm" href="#create" id="topbar-create">
+            <span data-icon="plus"></span><span class="hide-sm">Create shipment</span><span class="show-sm">Create</span>
+          </a>
+        </div>
+      </header>
+
+      <main id="main" class="admin-content">
+        <!-- Overview -->
+        <section class="admin-view" data-view="overview" aria-labelledby="view-title">
+          <div class="stat-grid" id="stat-grid"></div>
+          <div class="card">
+            <div class="admin-card-head">
+              <h2 class="card-title">Recently updated</h2>
+              <a href="#shipments" class="text-link">View all</a>
+            </div>
+            <ul class="recent-list" id="recent-list"></ul>
+          </div>
+        </section>
+
+        <!-- Create shipment -->
+        <section class="admin-view" data-view="create" hidden>
+          <div class="admin-intro">
+            <p>New shipments start at <strong>Label Created</strong>. A tracking number is generated when you save.</p>
+          </div>
+          <div id="create-form-root"></div>
+        </section>
+
+        <!-- All shipments -->
+        <section class="admin-view" data-view="shipments" hidden>
+          <div class="card">
+            <div class="filters" role="search">
+              <div class="filters-search input-wrap">
+                <label class="visually-hidden" for="filter-search">Search shipments</label>
+                <input class="input" id="filter-search" type="search" placeholder="Search by tracking number, name or city" autocomplete="off" />
+                <span class="filters-search-icon" data-icon="search"></span>
+              </div>
+              <label class="visually-hidden" for="filter-status">Status</label>
+              <select class="select" id="filter-status"></select>
+              <label class="visually-hidden" for="filter-service">Service type</label>
+              <select class="select" id="filter-service"></select>
+              <label class="visually-hidden" for="filter-country">Destination country</label>
+              <select class="select" id="filter-country"></select>
+            </div>
+            <div class="table-meta" id="table-meta"></div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Tracking number</th>
+                    <th scope="col">Receiver</th>
+                    <th scope="col">Destination</th>
+                    <th scope="col">Service</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Updated</th>
+                  </tr>
+                </thead>
+                <tbody id="shipments-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Messages (live chat with customers) -->
+        <section class="admin-view" data-view="messages" hidden>
+          <div class="inbox" id="inbox">
+            <div class="inbox-list-pane">
+              <div class="inbox-tabs" id="inbox-tabs" role="group" aria-label="Filter conversations">
+                <button type="button" data-filter="open" aria-pressed="true" class="is-active">Open <span data-count>0</span></button>
+                <button type="button" data-filter="resolved" aria-pressed="false">Resolved <span data-count>0</span></button>
+              </div>
+              <ul class="inbox-list" id="inbox-list" aria-label="Conversations"></ul>
+            </div>
+            <div class="inbox-thread" id="inbox-thread"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Shipment detail panel -->
+  <div class="drawer-backdrop" id="drawer" aria-hidden="true">
+    <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" tabindex="-1">
+      <div class="drawer-head">
+        <div class="drawer-head-main">
+          <span class="summary-label">Shipment</span>
+          <h2 class="drawer-title mono" id="drawer-title"></h2>
+          <div class="drawer-head-badges" id="drawer-badges"></div>
+        </div>
+        <div class="drawer-head-actions">
+          <button class="icon-btn icon-btn--bordered" type="button" id="drawer-copy" aria-label="Copy tracking number"><span data-icon="copy"></span></button>
+          <a class="icon-btn icon-btn--bordered" id="drawer-open-public" target="_blank" rel="noopener" aria-label="Open public tracking page"><span data-icon="externalLink"></span></a>
+          <button class="icon-btn icon-btn--bordered" type="button" id="drawer-close" aria-label="Close"><span data-icon="x"></span></button>
+        </div>
+      </div>
+      <div class="drawer-body" id="drawer-body">
+        <!-- Status update -->
+        <section class="panel" aria-labelledby="update-title">
+          <h3 class="panel-title" id="update-title">Update status</h3>
+          <div class="field">
+            <label class="label" for="update-location">Location</label>
+            <input class="input" id="update-location" type="text" placeholder="Hub or city" autocomplete="off" />
+            <div class="chips" id="location-chips" aria-label="Quick select hub"></div>
+          </div>
+          <div class="field">
+            <label class="label" for="update-note">Note <span class="label-optional">Optional, shown to customers</span></label>
+            <textarea class="textarea" id="update-note" rows="2" maxlength="300" placeholder="For example: Departed facility, flight BS 204"></textarea>
+          </div>
+          <div class="stage-grid" id="stage-grid"></div>
+          <div class="exception-row" id="exception-row"></div>
+        </section>
+
+        <!-- Details (read-only, or the edit form) -->
+        <section class="panel" aria-labelledby="details-title">
+          <div class="panel-head">
+            <h3 class="panel-title" id="details-title">Shipment details</h3>
+            <button class="btn btn--secondary btn--sm" type="button" id="edit-toggle"><span data-icon="pencil"></span>Edit details</button>
+          </div>
+          <div id="details-root"></div>
+        </section>
+
+        <!-- History -->
+        <section class="panel" aria-labelledby="history-title">
+          <h3 class="panel-title" id="history-title">Tracking history</h3>
+          <ol class="timeline" id="drawer-timeline"></ol>
+        </section>
+
+        <!-- Delete -->
+        <section class="panel panel--danger" aria-labelledby="danger-title">
+          <h3 class="panel-title" id="danger-title">Delete shipment</h3>
+          <p class="muted">Removes the shipment and its tracking history. This cannot be undone.</p>
+          <button class="btn btn--secondary btn--sm danger-outline" type="button" id="delete-shipment"><span data-icon="trash"></span>Delete shipment</button>
+        </section>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Success modal (after creating a shipment) -->
+  <div class="modal-backdrop" id="success-modal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="success-title">
+      <div class="modal-icon" data-icon="check"></div>
+      <h2 id="success-title">Shipment created</h2>
+      <p>Share this tracking number with the sender and receiver.</p>
+      <div class="copy-field">
+        <span class="mono" id="success-id"></span>
+        <button class="btn btn--secondary btn--sm" type="button" id="success-copy"><span data-icon="copy"></span>Copy</button>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn--secondary" type="button" id="success-manage">Manage shipment</button>
+        <a class="btn btn--primary" id="success-view" target="_blank" rel="noopener"><span data-icon="externalLink"></span>View tracking page</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirmation dialog -->
+  <div class="modal-backdrop" id="confirm-modal" aria-hidden="true">
+    <div class="modal" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title" aria-describedby="confirm-text">
+      <div class="modal-icon modal-icon--danger" data-icon="alert"></div>
+      <h2 id="confirm-title"></h2>
+      <p id="confirm-text"></p>
+      <div class="modal-actions">
+        <button class="btn btn--secondary" type="button" id="confirm-cancel">Cancel</button>
+        <button class="btn btn--danger" type="button" id="confirm-ok">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shipment form, used for both Create and Edit -->
+  <template id="shipment-form-template">
+    <form class="shipment-form" novalidate>
+      <div class="alert alert--error" data-form-alert role="alert" hidden></div>
+
+      <fieldset class="form-section">
+        <legend class="form-section-title">Package</legend>
+        <div class="field">
+          <label class="label" for="f-description">Description</label>
+          <input class="input" id="f-description" name="description" type="text" maxlength="200" placeholder="For example: Electronics, 2 boxes" required />
+          <p class="field-error"></p>
+        </div>
+        <div class="field-row field-row--2">
+          <div class="field">
+            <label class="label" for="f-weight">Weight (kg)</label>
+            <input class="input" id="f-weight" name="weightKg" type="number" min="0.01" max="100000" step="0.01" inputmode="decimal" placeholder="2.5" required />
+            <p class="field-hint" data-weight-hint>Enter the weight in kilograms.</p>
+            <p class="field-error"></p>
+          </div>
+          <div class="field">
+            <label class="label" for="f-service">Service type</label>
+            <select class="select" id="f-service" name="serviceType" required></select>
+            <p class="field-error"></p>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="form-section">
+        <legend class="form-section-title">Sender</legend>
+        <div class="field">
+          <label class="label" for="f-sender-name">Full name</label>
+          <input class="input" id="f-sender-name" name="senderName" type="text" maxlength="120" autocomplete="off" required />
+          <p class="field-error"></p>
+        </div>
+        <div class="field-row field-row--2">
+          <div class="field">
+            <label class="label" for="f-sender-phone">Phone</label>
+            <div class="phone-group">
+              <select class="select" name="senderDial" aria-label="Sender country code" data-dial></select>
+              <input class="input" id="f-sender-phone" name="senderPhoneLocal" type="tel" inputmode="tel" placeholder="7700 900123" autocomplete="off" required />
+            </div>
+            <p class="field-error"></p>
+          </div>
+          <div class="field">
+            <label class="label" for="f-sender-country">Country</label>
+            <select class="select" id="f-sender-country" name="senderCountry" data-country="senderDial" required></select>
+            <p class="field-error"></p>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="form-section">
+        <legend class="form-section-title">Receiver</legend>
+        <div class="field-row field-row--2">
+          <div class="field">
+            <label class="label" for="f-receiver-name">Full name</label>
+            <input class="input" id="f-receiver-name" name="receiverName" type="text" maxlength="120" autocomplete="off" required />
+            <p class="field-error"></p>
+          </div>
+          <div class="field">
+            <label class="label" for="f-receiver-phone">Phone</label>
+            <div class="phone-group">
+              <select class="select" name="receiverDial" aria-label="Receiver country code" data-dial></select>
+              <input class="input" id="f-receiver-phone" name="receiverPhoneLocal" type="tel" inputmode="tel" placeholder="803 555 0142" autocomplete="off" required />
+            </div>
+            <p class="field-error"></p>
+          </div>
+        </div>
+        <div class="field">
+          <label class="label" for="f-receiver-street">Street address</label>
+          <input class="input" id="f-receiver-street" name="receiverStreet" type="text" maxlength="200" autocomplete="off" placeholder="Building, street and unit" required />
+          <p class="field-error"></p>
+        </div>
+        <div class="field-row field-row--2">
+          <div class="field">
+            <label class="label" for="f-receiver-city">City</label>
+            <input class="input" id="f-receiver-city" name="receiverCity" type="text" maxlength="100" autocomplete="off" required />
+            <p class="field-error"></p>
+          </div>
+          <div class="field">
+            <label class="label" for="f-receiver-region">State / province / region <span class="label-optional">Optional</span></label>
+            <input class="input" id="f-receiver-region" name="receiverRegion" type="text" maxlength="100" autocomplete="off" />
+            <p class="field-error"></p>
+          </div>
+        </div>
+        <div class="field-row field-row--2">
+          <div class="field">
+            <label class="label" for="f-receiver-postal">Postal code <span class="label-optional">Optional</span></label>
+            <input class="input" id="f-receiver-postal" name="receiverPostalCode" type="text" maxlength="20" autocomplete="off" />
+            <p class="field-error"></p>
+          </div>
+          <div class="field">
+            <label class="label" for="f-receiver-country">Country</label>
+            <select class="select" id="f-receiver-country" name="receiverCountry" data-country="receiverDial" required></select>
+            <p class="field-error"></p>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="form-section">
+        <legend class="form-section-title">Route</legend>
+        <div class="field-row field-row--2">
+          <div class="field">
+            <label class="label" for="f-origin">Origin hub</label>
+            <input class="input" id="f-origin" name="origin" type="text" list="hub-list" maxlength="120" autocomplete="off" placeholder="Choose a hub or type a location" required />
+            <p class="field-error"></p>
+          </div>
+          <div class="field">
+            <label class="label" for="f-destination">Destination hub</label>
+            <input class="input" id="f-destination" name="destination" type="text" list="hub-list" maxlength="120" autocomplete="off" placeholder="Choose a hub or type a location" required />
+            <p class="field-error"></p>
+          </div>
+        </div>
+        <div class="field field--half">
+          <label class="label" for="f-eta">Estimated delivery</label>
+          <input class="input" id="f-eta" name="estimatedDelivery" type="date" required />
+          <p class="field-error"></p>
+        </div>
+      </fieldset>
+
+      <div class="form-actions">
+        <button class="btn btn--ghost" type="button" data-cancel hidden>Cancel</button>
+        <button class="btn btn--primary btn--lg" type="submit" data-submit>Create shipment</button>
+      </div>
+    </form>
+  </template>
+
+  <datalist id="hub-list"></datalist>
+
+  <script type="module" src="/js/admin.js"></script>
+</body>
+</html>

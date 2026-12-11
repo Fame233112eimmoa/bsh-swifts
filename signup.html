@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sign up | BSH Swifts</title>
+  <meta name="description" content="Create a BSH Swifts account to keep a history of the shipments you track." />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#FFFFFF" />
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="auth-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header id="site-header"></header>
+
+  <main id="main" class="auth-main">
+    <section class="card auth-card" aria-labelledby="signup-title">
+      <h1 id="signup-title">Create your account</h1>
+      <p class="auth-sub">Every shipment you track is saved, so you can check on it again in one click.</p>
+
+      <div id="signup-alert" class="alert" role="alert" hidden></div>
+
+      <button class="btn btn--google btn--block btn--lg" type="button" id="google-btn">Continue with Google</button>
+
+      <div class="divider">or</div>
+
+      <form id="signup-form" novalidate>
+        <div class="field">
+          <label class="label" for="signup-name">Full name</label>
+          <input class="input" id="signup-name" type="text" autocomplete="name" placeholder="Jordan Lee" required aria-describedby="signup-name-error" />
+          <p class="field-error" id="signup-name-error"></p>
+        </div>
+
+        <div class="field">
+          <label class="label" for="signup-email">Email</label>
+          <input class="input" id="signup-email" type="email" autocomplete="email" inputmode="email" placeholder="you@company.com" required aria-describedby="signup-email-error" />
+          <p class="field-error" id="signup-email-error"></p>
+        </div>
+
+        <div class="field">
+          <label class="label" for="signup-password">Password</label>
+          <div class="input-wrap">
+            <input class="input" id="signup-password" type="password" autocomplete="new-password" minlength="8" required aria-describedby="signup-password-hint signup-password-error" />
+            <button class="icon-btn" type="button" data-toggle-password="signup-password" aria-label="Show password"></button>
+          </div>
+          <div class="password-meter" aria-hidden="true"><span id="password-meter"></span></div>
+          <p class="field-hint" id="signup-password-hint">At least 8 characters. Longer is stronger.</p>
+          <p class="field-error" id="signup-password-error"></p>
+        </div>
+
+        <div class="field">
+          <label class="label" for="signup-confirm">Confirm password</label>
+          <input class="input" id="signup-confirm" type="password" autocomplete="new-password" required aria-describedby="signup-confirm-error" />
+          <p class="field-error" id="signup-confirm-error"></p>
+        </div>
+
+        <button class="btn btn--primary btn--block btn--lg" type="submit" id="signup-submit">Create account</button>
+      </form>
+
+      <p class="auth-foot">Already have an account? <a id="login-link" href="/login.html">Log in</a></p>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script type="module">
+    import { initLayout } from "/js/layout.js";
+    import { initSignupPage } from "/js/auth.js";
+    initLayout();
+    initSignupPage();
+  </script>
+</body>
+</html>

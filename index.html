@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BSH Swifts | Worldwide Shipping and Package Tracking</title>
+  <meta name="description" content="Track BSH Swifts shipments in real time. Express, standard, economy and freight delivery worldwide, door to door, through our global hub network." />
+  <meta name="theme-color" content="#FFFFFF" />
+
+  <!-- SEO: replace https://www.example.com with your real domain (see README) -->
+  <link rel="canonical" href="https://www.example.com/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="BSH Swifts" />
+  <meta property="og:title" content="BSH Swifts | Worldwide Shipping and Package Tracking" />
+  <meta property="og:description" content="Track your shipment anywhere in the world. Express, standard, economy and freight delivery, door to door." />
+  <meta property="og:url" content="https://www.example.com/" />
+  <meta property="og:image" content="https://www.example.com/assets/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="en_US" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="BSH Swifts | Worldwide Shipping and Package Tracking" />
+  <meta name="twitter:description" content="Track your shipment anywhere in the world. Express, standard, economy and freight delivery, door to door." />
+  <meta name="twitter:image" content="https://www.example.com/assets/og-image.png" />
+
+  <!-- Icons -->
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="preload" as="image" media="(min-width: 700px)" imagesrcset="/assets/hero-ship-wide-1280.jpg 1280w, /assets/hero-ship-wide-1680.jpg 1680w" imagesizes="100vw" />
+  <link rel="preload" as="image" media="(max-width: 699px)" imagesrcset="/assets/hero-ship-800.jpg 800w, /assets/hero-ship-1100.jpg 1100w" imagesizes="100vw" />
+  <link rel="stylesheet" href="/css/styles.css" />
+
+  <!-- Organization structured data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "BSH Swifts",
+    "url": "https://www.example.com/",
+    "logo": "https://www.example.com/assets/apple-touch-icon.png",
+    "description": "International shipping and courier company delivering worldwide, door to door.",
+    "contactPoint": [{
+      "@type": "ContactPoint",
+      "contactType": "customer support",
+      "email": "support@example.com",
+      "telephone": "+1-000-000-0000",
+      "areaServed": "Worldwide",
+      "availableLanguage": ["English"]
+    }]
+  }
+  </script>
+  <!-- FAQ structured data (keep in sync with the FAQ section) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "Where do I find my tracking number?", "acceptedAnswer": { "@type": "Answer", "text": "It is on your shipping receipt and on the label. BSH Swifts tracking numbers start with BSH, followed by 10 digits and 2 letters, for example BSH4829301756QZ." } },
+      { "@type": "Question", "name": "How often is tracking updated?", "acceptedAnswer": { "@type": "Answer", "text": "Each time your package is scanned at a new stage. The tracking page updates live, so there is no need to refresh it." } },
+      { "@type": "Question", "name": "Why has my tracking not changed for a while?", "acceptedAnswer": { "@type": "Answer", "text": "Long legs, such as international flights or sea crossings, can pass without new scans. If nothing has changed for several business days, contact support with your tracking number." } },
+      { "@type": "Question", "name": "Do I need an account to track a shipment?", "acceptedAnswer": { "@type": "Answer", "text": "No. Anyone with a tracking number can track it. With a free account, every shipment you track is saved to My Shipments." } },
+      { "@type": "Question", "name": "Can I track several shipments at once?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Enter up to 10 tracking numbers in the box at the top of the homepage, separated by commas or new lines." } },
+      { "@type": "Question", "name": "What does On Hold mean?", "acceptedAnswer": { "@type": "Answer", "text": "Something needs attention before the shipment can continue, often paperwork or an address detail. Our team is working on it. Contact support if you can help resolve it faster." } },
+      { "@type": "Question", "name": "Who pays import duties and taxes?", "acceptedAnswer": { "@type": "Answer", "text": "They are set by the destination country. Unless the sender has arranged to pay them, they are usually collected from the receiver before delivery." } },
+      { "@type": "Question", "name": "Can I change the delivery address?", "acceptedAnswer": { "@type": "Answer", "text": "Contact support with your tracking number as soon as possible. Changes may not be possible once a shipment is out for delivery." } }
+    ]
+  }
+  </script>
+</head>
+<body class="has-photo-hero">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header id="site-header"></header>
+
+  <main id="main">
+    <!-- Hero with tracking -->
+    <section class="hero hero--photo" id="track" aria-labelledby="hero-title">
+      <!-- Background photo: landscape crop on wider screens, portrait crop on phones -->
+      <picture class="hero-bg" aria-hidden="true">
+        <source media="(min-width: 700px)" srcset="/assets/hero-ship-wide-1280.jpg 1280w, /assets/hero-ship-wide-1680.jpg 1680w" sizes="100vw" />
+        <img src="/assets/hero-ship-800.jpg" srcset="/assets/hero-ship-800.jpg 800w, /assets/hero-ship-1100.jpg 1100w" sizes="100vw" alt="" fetchpriority="high" decoding="async" />
+      </picture>
+      <div class="container">
+        <span class="eyebrow">Worldwide tracking</span>
+        <h1 id="hero-title">Track your shipment anywhere in the world</h1>
+        <p class="hero-lead">See where your package is, every scan along the way, and when it will arrive.</p>
+
+        <form class="track-form" id="track-form" novalidate>
+          <label class="visually-hidden" for="track-input">Tracking numbers</label>
+          <div class="track-box">
+            <div class="track-input-wrap">
+              <svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <textarea id="track-input" class="track-input" rows="1" placeholder="Enter a tracking number" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="track-help"></textarea>
+            </div>
+            <button class="btn btn--primary btn--lg" type="submit" id="track-submit">Track</button>
+          </div>
+          <div class="track-help" id="track-help">
+            <span id="track-message"></span>
+          </div>
+        </form>
+
+        <div class="multi-results card" id="multi-results" hidden aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section class="section section--surface" id="services" aria-labelledby="services-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Services</span>
+          <h2 id="services-title">The right speed for every shipment</h2>
+          <p>From urgent documents to full pallets, choose the service that fits your timeline and budget.</p>
+        </div>
+        <div class="services-grid" id="services-grid"></div>
+      </div>
+    </section>
+
+    <!-- Why BSH Swifts -->
+    <section class="section" id="why" aria-labelledby="why-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Why BSH Swifts</span>
+          <h2 id="why-title">Built for shipments that cross borders</h2>
+          <p>Every parcel gets the same care, whether it travels one country or five.</p>
+        </div>
+        <ul class="why-grid">
+          <li class="why-item">
+            <h3>Live tracking</h3>
+            <p>Every scan appears on your tracking page as it happens, shown in your local time.</p>
+          </li>
+          <li class="why-item">
+            <h3>Door to door</h3>
+            <p>We collect from the sender and deliver to the receiver's address, with one tracking number the whole way.</p>
+          </li>
+          <li class="why-item">
+            <h3>Customs, handled early</h3>
+            <p>We prepare shipments for clearance and tell you straight away if any paperwork is missing.</p>
+          </li>
+          <li class="why-item">
+            <h3>People, around the clock</h3>
+            <p>Reach our support team by email or phone at any hour, wherever you are.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="section section--surface" aria-labelledby="how-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">How it works</span>
+          <h2 id="how-title">Three steps from pickup to delivery</h2>
+        </div>
+        <ol class="steps-grid">
+          <li class="how-step how-step--photo">
+            <figure class="how-step-media">
+              <img src="/assets/step-book.jpg" width="800" height="600" alt="Customer photographing a packed parcel with her phone" loading="lazy" decoding="async" />
+            </figure>
+            <div class="how-step-body">
+              <span class="how-step-num">01</span>
+              <h3>Book your shipment</h3>
+              <p>Tell us what you are sending and where. We create the label and schedule the pickup.</p>
+            </div>
+          </li>
+          <li class="how-step how-step--photo">
+            <figure class="how-step-media">
+              <img src="/assets/step-move.jpg" width="544" height="408" alt="Warehouse worker taping a parcel at a packing station" loading="lazy" decoding="async" />
+            </figure>
+            <div class="how-step-body">
+              <span class="how-step-num">02</span>
+              <h3>We move it worldwide</h3>
+              <p>Your package travels through our international hub network, scanned at every stage.</p>
+            </div>
+          </li>
+          <li class="how-step how-step--photo">
+            <figure class="how-step-media">
+              <img src="/assets/step-deliver.jpg" width="458" height="343" alt="Team loading boxes into a delivery van at night" loading="lazy" decoding="async" />
+            </figure>
+            <div class="how-step-body">
+              <span class="how-step-num">03</span>
+              <h3>Track it to the door</h3>
+              <p>Follow every update in real time until it is delivered to the receiver.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Global network -->
+    <section class="section" aria-labelledby="network-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Global network</span>
+          <h2 id="network-title">Hubs on six continents</h2>
+          <p>Our hubs sort, consolidate and clear shipments so they keep moving across borders.</p>
+        </div>
+        <div class="network-media">
+          <figure class="network-photo">
+            <img src="/assets/network-air.jpg" width="723" height="482" alt="Passenger jet climbing into a blue sky" loading="lazy" decoding="async" />
+            <figcaption>
+              <strong>By air</strong>
+              <span>Express and time-critical shipments between our hubs.</span>
+            </figcaption>
+          </figure>
+          <figure class="network-photo">
+            <img src="/assets/network-sea.jpg" width="626" height="417" alt="Container ship arriving at a busy port with cranes along the quay" loading="lazy" decoding="async" />
+            <figcaption>
+              <strong>By sea</strong>
+              <span>Freight and economy cargo through major ports worldwide.</span>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="network-stats" id="network-stats"></div>
+        <div class="network-regions" id="network-hubs"></div>
+      </div>
+    </section>
+
+    <!-- Guides and updates -->
+    <section class="section section--surface" id="guides" aria-labelledby="guides-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Guides and updates</span>
+          <h2 id="guides-title">Shipping advice from our team</h2>
+          <p>Practical help for getting your parcel there on time and in one piece.</p>
+        </div>
+        <div class="guides-grid">
+          <article class="guide-card">
+            <span class="guide-tag">Packing</span>
+            <h3>How to pack a parcel for international shipping</h3>
+            <p>Long journeys mean more handling. A few minutes of packing protects your goods all the way.</p>
+            <details class="guide-more">
+              <summary>Read the guide</summary>
+              <ul>
+                <li>Use a strong, rigid box that is only slightly larger than the contents.</li>
+                <li>Leave about 5 cm of cushioning on every side so items cannot move.</li>
+                <li>Wrap fragile items one by one, and never let them touch the box walls.</li>
+                <li>Seal every seam with wide packing tape using the H-taping method.</li>
+                <li>Remove or cover old labels and barcodes, and put a copy of both addresses inside the box.</li>
+              </ul>
+            </details>
+          </article>
+
+          <article class="guide-card">
+            <span class="guide-tag">Customs</span>
+            <h3>What customs need from you</h3>
+            <p>Most clearance delays come from missing or unclear details. Get these right before pickup.</p>
+            <details class="guide-more">
+              <summary>Read the guide</summary>
+              <ul>
+                <li>A clear description of every item. "Cotton T-shirts" works; "clothes" or "gift" does not.</li>
+                <li>The true value of the contents in USD, and the quantity of each item.</li>
+                <li>A commercial invoice for business shipments.</li>
+                <li>The receiver's phone number and, where the destination requires it, their tax or ID number.</li>
+                <li>Import duties and taxes are set by the destination country. Unless the sender arranges to pay them, they are usually collected from the receiver.</li>
+              </ul>
+            </details>
+          </article>
+
+          <article class="guide-card">
+            <span class="guide-tag">Tracking</span>
+            <h3>What each tracking status means</h3>
+            <p>From label to doorstep, here is what you will see on your tracking page and what it tells you.</p>
+            <details class="guide-more">
+              <summary>Read the guide</summary>
+              <dl class="status-guide" id="status-guide"></dl>
+            </details>
+          </article>
+
+          <article class="guide-card">
+            <span class="guide-tag">Planning</span>
+            <h3>Shipping during busy seasons</h3>
+            <p>Year-end holidays and major sales add volume across every network. Plan ahead to stay on schedule.</p>
+            <details class="guide-more">
+              <summary>Read the guide</summary>
+              <ul>
+                <li>Book early. Allow extra days on top of the normal transit time for your service.</li>
+                <li>Check public holidays in both the origin and destination countries. Customs offices may close.</li>
+                <li>For deadlines that cannot move, choose Express.</li>
+                <li>Double-check the receiver's address and phone number so a failed delivery does not cost you days.</li>
+              </ul>
+            </details>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="container container--narrow">
+        <div class="section-head">
+          <span class="eyebrow">FAQ</span>
+          <h2 id="faq-title">Questions about tracking and delivery</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>Where do I find my tracking number?</summary>
+            <p>It is on your shipping receipt and on the label. BSH Swifts tracking numbers start with BSH, followed by 10 digits and 2 letters, for example BSH4829301756QZ.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How often is tracking updated?</summary>
+            <p>Each time your package is scanned at a new stage. The tracking page updates live, so there is no need to refresh it.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Why has my tracking not changed for a while?</summary>
+            <p>Long legs, such as international flights or sea crossings, can pass without new scans. If nothing has changed for several business days, contact support with your tracking number.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Do I need an account to track a shipment?</summary>
+            <p>No. Anyone with a tracking number can track it. With a free account, every shipment you track is saved to My Shipments.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Can I track several shipments at once?</summary>
+            <p>Yes. Enter up to 10 tracking numbers in the box at the top of this page, separated by commas or new lines.</p>
+          </details>
+          <details class="faq-item">
+            <summary>What does "On Hold" mean?</summary>
+            <p>Something needs attention before the shipment can continue, often paperwork or an address detail. Our team is working on it. Contact support if you can help resolve it faster.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Who pays import duties and taxes?</summary>
+            <p>They are set by the destination country. Unless the sender has arranged to pay them, they are usually collected from the receiver before delivery.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Can I change the delivery address?</summary>
+            <p>Contact support with your tracking number as soon as possible. Changes may not be possible once a shipment is out for delivery.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ship and support -->
+    <section class="section section--surface" id="support" aria-labelledby="support-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Ship and support</span>
+          <h2 id="support-title">Talk to our team</h2>
+          <p>Book a shipment or get help with a delivery. We answer around the clock.</p>
+        </div>
+        <div class="support-grid">
+          <article class="support-card" id="ship">
+            <h3>Ship with BSH Swifts</h3>
+            <p>Send parcels, documents and freight to addresses worldwide. Contact us for a quote and pickup time.</p>
+            <a class="btn btn--primary" data-mail="quote" href="#">Request a quote</a>
+          </article>
+          <article class="support-card">
+            <h3>Help with a delivery</h3>
+            <ul class="support-list" id="support-list"></ul>
+            <a class="btn btn--secondary" data-mail="support" href="#">Email support</a>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script type="module" src="/js/home.js"></script>
+</body>
+</html>

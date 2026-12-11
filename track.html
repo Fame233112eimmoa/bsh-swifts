@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Track Shipment | BSH Swifts</title>
+  <meta name="description" content="Live tracking for your BSH Swifts shipment." />
+  <meta name="theme-color" content="#FFFFFF" />
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header id="site-header"></header>
+
+  <main id="main" class="track-page">
+    <div class="container">
+      <div class="track-page-top">
+        <h1>Shipment tracking</h1>
+        <form class="mini-search" id="mini-search" novalidate>
+          <label class="visually-hidden" for="mini-search-input">Tracking number</label>
+          <input class="input" id="mini-search-input" type="text" placeholder="Track another number" autocomplete="off" autocapitalize="characters" spellcheck="false" />
+          <button class="btn btn--primary" type="submit">Track</button>
+        </form>
+      </div>
+
+      <!-- Filled by js/track.js. Starts with a skeleton so the layout does not jump. -->
+      <div id="track-root" class="track-stack" aria-live="polite" aria-busy="true"></div>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script type="module" src="/js/track.js"></script>
+</body>
+</html>

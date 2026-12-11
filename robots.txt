@@ -1,0 +1,10 @@
+# Replace https://www.example.com with your real domain (see README).
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /dashboard.html
+Disallow: /login.html
+Disallow: /signup.html
+Disallow: /track.html
+
+Sitemap: https://www.example.com/sitemap.xml

@@ -1,0 +1,95 @@
+rules_version = '2';
+
+// BSH Swifts - Firestore security rules
+// Publish in the Firebase console: Firestore Database > Rules > paste > Publish.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    // An admin is a signed-in user with a document at /admins/{uid}.
+    function isAdmin() {
+      return signedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    // Shipments: anyone can read ONE shipment by its tracking ID (public tracking),
+    // but only admins can list them or write to them.
+    match /shipments/{trackingId} {
+      allow get: if true;
+      allow list: if isAdmin();
+      allow create, update, delete: if isAdmin();
+
+      // Tracking history for a single shipment. Reading it requires knowing
+      // the tracking ID, so the public timeline can load it.
+      match /updates/{updateId} {
+        allow read: if true;
+        allow create, update, delete: if isAdmin();
+      }
+    }
+
+    // Package photos: one document per shipment, readable by tracking ID only.
+    match /shipmentImages/{trackingId} {
+      allow get: if true;
+      allow list: if isAdmin();
+      allow create, update, delete: if isAdmin();
+    }
+
+    // Customer profiles and tracking history: owner only.
+    match /users/{uid} {
+      allow read, write: if signedIn() && request.auth.uid == uid;
+
+      match /history/{trackingId} {
+        allow read, write: if signedIn() && request.auth.uid == uid;
+      }
+    }
+
+    // Live chat: one conversation per signed-in customer, at chats/{uid}.
+    // Customers see and write only their own; admins see and answer all.
+    match /chats/{uid} {
+      function isOwner() {
+        return signedIn() && request.auth.uid == uid;
+      }
+
+      allow get: if isOwner() || isAdmin();
+      allow list: if isAdmin();
+      allow create: if isOwner()
+        && request.resource.data.uid == uid
+        && request.resource.data.lastSender == "customer";
+      allow update: if isAdmin()
+        || (isOwner()
+          && request.resource.data.uid == uid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+            "name", "email", "lastMessage", "lastMessageAt", "lastSender",
+            "unreadForAdmin", "unreadForCustomer", "status"
+          ])
+          && (request.resource.data.lastSender == "customer"
+            || request.resource.data.lastSender == resource.data.lastSender));
+      allow delete: if isAdmin();
+
+      match /messages/{messageId} {
+        allow read: if isOwner() || isAdmin();
+        allow create: if request.resource.data.text is string
+          && request.resource.data.text.size() > 0
+          && request.resource.data.text.size() <= 1000
+          && ((isOwner() && request.resource.data.sender == "customer")
+            || (isAdmin() && request.resource.data.sender == "admin"));
+        allow update: if false;
+        allow delete: if isAdmin();
+      }
+    }
+
+    // Admins: never writable from the client. A signed-in user may read
+    // only their own document, so the admin login check works.
+    match /admins/{uid} {
+      allow get: if signedIn() && request.auth.uid == uid;
+      allow list, create, update, delete: if false;
+    }
+
+    // Everything else is closed.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

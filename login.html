@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Log in | BSH Swifts</title>
+  <meta name="description" content="Log in to BSH Swifts to see the shipments you track." />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#FFFFFF" />
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="auth-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header id="site-header"></header>
+
+  <main id="main" class="auth-main">
+    <section class="card auth-card" aria-labelledby="login-title">
+      <h1 id="login-title">Log in</h1>
+      <p class="auth-sub">Welcome back. Your tracked shipments are saved to your account.</p>
+
+      <div id="login-alert" class="alert" role="alert" hidden></div>
+
+      <button class="btn btn--google btn--block btn--lg" type="button" id="google-btn">Continue with Google</button>
+
+      <div class="divider">or</div>
+
+      <form id="login-form" novalidate>
+        <div class="field">
+          <label class="label" for="login-email">Email</label>
+          <input class="input" id="login-email" type="email" autocomplete="email" inputmode="email" placeholder="you@company.com" required aria-describedby="login-email-error" />
+          <p class="field-error" id="login-email-error"></p>
+        </div>
+
+        <div class="field">
+          <label class="label" for="login-password">
+            Password
+            <button class="text-link" type="button" id="forgot-password">Forgot password?</button>
+          </label>
+          <div class="input-wrap">
+            <input class="input" id="login-password" type="password" autocomplete="current-password" required aria-describedby="login-password-error" />
+            <button class="icon-btn" type="button" data-toggle-password="login-password" aria-label="Show password"></button>
+          </div>
+          <p class="field-error" id="login-password-error"></p>
+        </div>
+
+        <button class="btn btn--primary btn--block btn--lg" type="submit" id="login-submit">Log in</button>
+      </form>
+
+      <p class="auth-foot">New to BSH Swifts? <a id="signup-link" href="/signup.html">Create an account</a></p>
+      <p class="auth-foot">You can <a href="/index.html#track">track a shipment</a> without an account.</p>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script type="module">
+    import { initLayout } from "/js/layout.js";
+    import { initLoginPage } from "/js/auth.js";
+    initLayout();
+    initLoginPage();
+  </script>
+</body>
+</html>

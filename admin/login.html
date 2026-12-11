@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Admin Log in | BSH Swifts</title>
+  <meta name="theme-color" content="#FFFFFF" />
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/css/admin.css" />
+</head>
+<body class="auth-page admin-login-page">
+  <main id="main" class="auth-main">
+    <div class="admin-login-wrap">
+      <div class="admin-login-brand" id="admin-login-brand"></div>
+
+      <section class="card auth-card" aria-labelledby="admin-login-title">
+        <span class="admin-tag">Admin</span>
+        <h1 id="admin-login-title">Operations log in</h1>
+        <p class="auth-sub">For BSH Swifts staff only. Customers can <a href="/login.html">log in here</a>.</p>
+
+        <div id="admin-alert" class="alert" role="alert" hidden></div>
+
+        <form id="admin-login-form" novalidate>
+          <div class="field">
+            <label class="label" for="admin-email">Email</label>
+            <input class="input" id="admin-email" type="email" autocomplete="username" inputmode="email" required aria-describedby="admin-email-error" />
+            <p class="field-error" id="admin-email-error"></p>
+          </div>
+          <div class="field">
+            <label class="label" for="admin-password">Password</label>
+            <input class="input" id="admin-password" type="password" autocomplete="current-password" required aria-describedby="admin-password-error" />
+            <p class="field-error" id="admin-password-error"></p>
+          </div>
+          <button class="btn btn--primary btn--block btn--lg" type="submit" id="admin-submit">Log in</button>
+        </form>
+      </section>
+
+      <p class="auth-foot"><a href="/index.html">Back to the website</a></p>
+    </div>
+  </main>
+
+  <script type="module" src="/js/admin-login.js"></script>
+</body>
+</html>

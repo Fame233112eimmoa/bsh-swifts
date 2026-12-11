@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>My Shipments | BSH Swifts</title>
+  <meta name="description" content="Shipments you have tracked with BSH Swifts." />
+  <meta name="theme-color" content="#FFFFFF" />
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header id="site-header"></header>
+
+  <main id="main" class="dash-page">
+    <div class="container">
+      <div class="dash-head">
+        <div>
+          <h1 id="greeting"><span class="skeleton skeleton-line skeleton-line--lg" style="width: 260px; margin: 0"></span></h1>
+          <p>Shipments you track while logged in are saved here.</p>
+        </div>
+        <form class="dash-search" id="dash-search" novalidate>
+          <label class="visually-hidden" for="dash-search-input">Tracking number</label>
+          <input class="input" id="dash-search-input" type="text" placeholder="Enter a tracking number" autocomplete="off" autocapitalize="characters" spellcheck="false" />
+          <button class="btn btn--primary" type="submit">Track</button>
+        </form>
+      </div>
+
+      <div class="dash-toolbar">
+        <h2>Recently tracked</h2>
+        <span class="dash-count" id="dash-count"></span>
+      </div>
+
+      <div id="history-root" aria-live="polite" aria-busy="true"></div>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script type="module" src="/js/dashboard.js"></script>
+</body>
+</html>
