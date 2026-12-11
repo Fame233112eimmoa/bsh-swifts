@@ -3829,42 +3829,6 @@ body.has-chatw .toast-region {
   }
 }
 
-/* Tracking page: history prompt for visitors who are not logged in */
-.history-locked {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px var(--space-2);
-}
-.history-locked[hidden] {
-  display: none;
-}
-.history-locked-icon {
-  flex: none;
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
-  display: grid;
-  place-items: center;
-  background: var(--lemon-tint);
-  color: var(--lime-deep);
-}
-.history-locked p {
-  flex: 1 1 260px;
-  margin: 0;
-  font-size: var(--text-sm);
-  color: var(--ash-mid);
-}
-.history-locked p strong {
-  display: block;
-  font-size: var(--text-base);
-  color: var(--ash-dark);
-}
-.history-locked-actions {
-  display: flex;
-  gap: var(--space-1);
-}
-
 /* Tracking page: receiver name and address */
 .detail-grid .detail-receiver {
   grid-column: 1 / -1;
@@ -4296,6 +4260,7 @@ a.stat-card:hover {
 /* Tracking page on phones: simplified ===================================== */
 .m-eta,
 .m-progress,
+.m-progress-toggle,
 .m-details-toggle {
   display: none;
 }
@@ -4387,10 +4352,46 @@ a.stat-card:hover {
     transform: none;
   }
 
-  /* Slim progress bar replaces the 7-step list */
+  /* Progress card folds to one slim bar; tap to open every step */
   .m-progress {
     display: block;
-    margin-bottom: 14px;
+  }
+  .m-progress-toggle {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    color: var(--ash-dark);
+    text-align: left;
+    cursor: pointer;
+  }
+  .m-progress-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+  .m-progress-head svg {
+    transition: transform var(--dur) var(--ease-out);
+  }
+  .m-progress-toggle[aria-expanded="true"] .m-progress-head svg {
+    transform: rotate(180deg);
+  }
+  .progress-card .card-head,
+  .progress-card .stepper,
+  .progress-card .progress-foot {
+    display: none;
+  }
+  .progress-card.is-open .stepper {
+    display: block;
+    margin-top: 16px;
+  }
+  .progress-card.is-open .progress-foot {
+    display: flex;
   }
   .m-progress-text {
     display: flex;
@@ -4405,6 +4406,7 @@ a.stat-card:hover {
     white-space: nowrap;
   }
   .m-progress-bar {
+    display: block;
     height: 8px;
     border-radius: 99px;
     background: rgba(46, 49, 52, 0.1);
@@ -4422,9 +4424,6 @@ a.stat-card:hover {
   }
   .m-progress.is-done .m-progress-bar span {
     background: var(--lime-deep);
-  }
-  .progress-card {
-    display: none;
   }
 
   /* Details folded away behind one button */

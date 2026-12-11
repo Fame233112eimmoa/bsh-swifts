@@ -49,6 +49,7 @@ const state = {
   updatesLoaded: false,
   signedIn: undefined, // undefined until Firebase restores the session
   detailsOpen: false, // phones: "Shipment details" expanded
+  progressOpen: false, // phones: full progress steps expanded
   shellRendered: false,
   displayedIndex: -1, // stage currently shown on the stepper
   stepTimers: [],
@@ -172,6 +173,7 @@ function render() {
   renderException(s);
   renderSummary(s);
   renderHistoryAccess();
+  renderMiniProgress(s);
   if (state.signedIn) renderTimeline();
 
   const target = progressIndex(s.currentStatus, state.updates);
@@ -218,7 +220,11 @@ function renderShell() {
       </div>
     </section>
 
-    <section class="card card-pad progress-card" aria-labelledby="progress-title">
+    <section class="card card-pad progress-card" id="progress-card" aria-labelledby="progress-title">
+      <button class="m-progress-toggle" type="button" id="m-progress-toggle" aria-expanded="false" aria-controls="stepper">
+        <span class="m-progress-head">Progress ${icon("chevronDown", { size: 18 })}</span>
+        <span id="m-progress-summary"></span>
+      </button>
       <div class="card-head">
         <h2 class="card-title" id="progress-title">Progress</h2>
         <span class="live-pill">Live updates</span>
@@ -239,15 +245,6 @@ function renderShell() {
       <div class="progress-foot" id="progress-foot"></div>
     </section>
 
-    <section class="card card-pad history-locked" id="history-locked" hidden>
-      <span class="history-locked-icon">${icon("history", { size: 20 })}</span>
-      <p><strong>See the full shipment history</strong>Log in or create a free account to see every scan, with times and locations.</p>
-      <div class="history-locked-actions">
-        <a class="btn btn--primary btn--sm" id="history-login" href="/login.html">Log in</a>
-        <a class="btn btn--secondary btn--sm" id="history-signup" href="/signup.html">Sign up</a>
-      </div>
-    </section>
-
     <section class="card card-pad" id="history-section" aria-labelledby="timeline-title" hidden>
       <div class="card-head">
         <h2 class="card-title" id="timeline-title">Shipment history</h2>
@@ -257,15 +254,9 @@ function renderShell() {
     </section>`;
 }
 
-/* Show the history to signed-in customers; others see a short log-in prompt. */
+/* The shipment history is only shown to signed-in customers. */
 function renderHistoryAccess() {
   document.getElementById("history-section").hidden = !state.signedIn;
-  document.getElementById("history-locked").hidden = state.signedIn;
-  if (!state.signedIn) {
-    const next = encodeURIComponent(trackingUrl(state.id));
-    document.getElementById("history-login").href = `/login.html?next=${next}`;
-    document.getElementById("history-signup").href = `/signup.html?next=${next}`;
-  }
 }
 
 /* Muted warning banner for On Hold / Delivery Attempted */
@@ -350,8 +341,6 @@ function renderSummary(s) {
       <strong>${escapeHtml(etaValue)}</strong>
     </div>
 
-    ${miniProgressHtml(s)}
-
     <button class="m-details-toggle" type="button" data-details-toggle aria-expanded="${state.detailsOpen}" aria-controls="detail-grid">
       Shipment details ${icon("chevronDown", { size: 18 })}
     </button>
@@ -386,26 +375,32 @@ function renderSummary(s) {
   });
 }
 
-/* Phones: one slim progress bar instead of the full stepper. */
-function miniProgressHtml(s) {
+/* Phones: the Progress card collapses to one slim bar; tap to see every step. */
+function renderMiniProgress(s) {
   const total = STATUS_STAGES.length;
   const idx = progressIndex(s.currentStatus, state.updates);
   const delivered = s.currentStatus === "Delivered";
   const pct = Math.round((idx / (total - 1)) * 100);
   const remaining = total - 1 - idx;
-  const note = delivered
-    ? "Delivery complete"
-    : `${remaining} ${remaining === 1 ? "stage" : "stages"} to go`;
-  return `
-    <div class="m-progress${isException(s.currentStatus) ? " is-warning" : ""}${delivered ? " is-done" : ""}">
-      <div class="m-progress-text">
+  const note = delivered ? "Delivery complete" : `${remaining} ${remaining === 1 ? "stage" : "stages"} to go`;
+  document.getElementById("m-progress-summary").innerHTML = `
+    <span class="m-progress${isException(s.currentStatus) ? " is-warning" : ""}${delivered ? " is-done" : ""}">
+      <span class="m-progress-text">
         <span>Step ${idx + 1} of ${total}: <strong>${escapeHtml(STATUS_STAGES[idx])}</strong></span>
         <span class="muted">${note}</span>
-      </div>
-      <div class="m-progress-bar" role="progressbar" aria-valuemin="1" aria-valuemax="${total}" aria-valuenow="${idx + 1}" aria-label="Delivery progress">
-        <span style="width: ${Math.max(pct, 4)}%"></span>
-      </div>
-    </div>`;
+      </span>
+      <span class="m-progress-bar" aria-hidden="true"><span style="width: ${Math.max(pct, 4)}%"></span></span>
+    </span>`;
+
+  const toggle = document.getElementById("m-progress-toggle");
+  if (!toggle.dataset.bound) {
+    toggle.dataset.bound = "1";
+    toggle.addEventListener("click", () => {
+      state.progressOpen = !state.progressOpen;
+      toggle.setAttribute("aria-expanded", String(state.progressOpen));
+      document.getElementById("progress-card").classList.toggle("is-open", state.progressOpen);
+    });
+  }
 }
 
 async function shareTracking() {
