@@ -4062,8 +4062,8 @@ body.has-chatw .toast-region {
 
 /* Vivid, only lightly softened backdrop so the glass has something to bend */
 body::before {
-  background: linear-gradient(180deg, rgba(240, 245, 248, 0.34) 0%, rgba(236, 242, 246, 0.5) 100%),
-    radial-gradient(120% 80% at 0% 0%, rgba(196, 223, 58, 0.14), transparent 60%),
+  background: linear-gradient(180deg, rgba(176, 192, 202, 0.5) 0%, rgba(160, 176, 188, 0.58) 100%),
+    radial-gradient(120% 80% at 0% 0%, rgba(196, 223, 58, 0.1), transparent 60%),
     url("/assets/liquid-bg.jpg") center / cover no-repeat;
 }
 
@@ -4476,4 +4476,37 @@ a.stat-card:hover {
     text-align: right;
     line-height: 1.35;
   }
+}
+
+/* Homepage network section now ends with the photos */
+.network-media {
+  margin-bottom: 0;
+}
+
+/* Tighter spacing between and inside sections ============================= */
+.section {
+  padding: 36px 0;
+}
+@media (min-width: 768px) {
+  .section {
+    padding: 56px 0;
+  }
+}
+.section-head {
+  margin-bottom: 20px;
+}
+.section-head h2 {
+  margin-bottom: 8px;
+}
+.section-head p {
+  font-size: var(--text-base);
+}
+.eyebrow {
+  margin-bottom: 8px;
+}
+/* Text that sits directly on the deeper background stays readable */
+.section-head p,
+.track-page-top p,
+.dash-head p {
+  color: #3a3f44;
 }

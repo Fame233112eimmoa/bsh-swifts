@@ -1,10 +1,10 @@
 /**
  * Homepage logic: tracking form (single or multiple numbers),
- * services, global network strip and support details.
+ * services and support details.
  */
 import { doc, getDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 import { db } from "./firebase-config.js";
-import { BRAND, HUBS, SERVICE_TYPES, MAX_MULTI_TRACK, STATUS_STAGES, EXCEPTION_STATUSES, STATUS_DESCRIPTIONS } from "./config.js";
+import { BRAND, SERVICE_TYPES, MAX_MULTI_TRACK } from "./config.js";
 import { icon } from "./icons.js";
 import { initLayout } from "./layout.js";
 import { recordTrackingHistory } from "./auth.js";
@@ -20,9 +20,7 @@ import {
 
 initLayout();
 renderServices();
-renderNetwork();
 renderSupport();
-renderStatusGuide();
 initTrackForm();
 
 /* ------------------------------------------------------------------ */
@@ -41,58 +39,6 @@ function renderServices() {
   ).join("");
 }
 
-function renderNetwork() {
-  const countries = new Set(HUBS.map((h) => h.country));
-  document.getElementById("network-stats").innerHTML = `
-    <div class="network-stat"><strong>${HUBS.length}</strong><span>Global hubs</span></div>
-    <div class="network-stat"><strong>${countries.size}</strong><span>Hub countries</span></div>
-    <div class="network-stat"><strong>6</strong><span>Continents</span></div>`;
-
-  // Hubs shown one region at a time (tabs), in the order they appear in config.js.
-  const regions = [...new Set(HUBS.map((h) => h.region || "Other"))];
-  const box = document.getElementById("network-hubs");
-  box.innerHTML = `
-    <div class="hub-tabs" role="tablist" aria-label="Hub regions">
-      ${regions
-        .map((region, i) => {
-          const count = HUBS.filter((h) => (h.region || "Other") === region).length;
-          return `<button class="hub-tab" type="button" role="tab" id="hub-tab-${i}" aria-controls="hub-panel-${i}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">${escapeHtml(region)} <span>${count}</span></button>`;
-        })
-        .join("")}
-    </div>
-    ${regions
-      .map(
-        (region, i) => `
-      <ul class="hub-list" role="tabpanel" id="hub-panel-${i}" aria-labelledby="hub-tab-${i}"${i === 0 ? "" : " hidden"}>
-        ${HUBS.filter((h) => (h.region || "Other") === region)
-          .map((h) => `<li title="${escapeHtml(h.country)}">${escapeHtml(h.city)}</li>`)
-          .join("")}
-      </ul>`
-      )
-      .join("")}`;
-
-  const tabs = [...box.querySelectorAll(".hub-tab")];
-  const select = (index) => {
-    tabs.forEach((tab, i) => {
-      const on = i === index;
-      tab.setAttribute("aria-selected", String(on));
-      tab.tabIndex = on ? 0 : -1;
-      document.getElementById(`hub-panel-${i}`).hidden = !on;
-    });
-  };
-  tabs.forEach((tab, i) => {
-    tab.addEventListener("click", () => select(i));
-    tab.addEventListener("keydown", (e) => {
-      const dir = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
-      if (!dir) return;
-      e.preventDefault();
-      const next = (i + dir + tabs.length) % tabs.length;
-      select(next);
-      tabs[next].focus();
-    });
-  });
-}
-
 function renderSupport() {
   document.getElementById("support-list").innerHTML = `
     <li>${icon("mail", { size: 18 })}<a href="mailto:${BRAND.supportEmail}">${BRAND.supportEmail}</a></li>
@@ -103,15 +49,6 @@ function renderSupport() {
   quote.href = `mailto:${BRAND.supportEmail}?subject=${encodeURIComponent("Shipping quote request")}`;
   const support = document.querySelector('[data-mail="support"]');
   support.href = `mailto:${BRAND.supportEmail}?subject=${encodeURIComponent("Delivery support")}`;
-}
-
-/* Tracking status guide, built from the same statuses the tracking page uses */
-function renderStatusGuide() {
-  const el = document.getElementById("status-guide");
-  if (!el) return;
-  el.innerHTML = [...STATUS_STAGES, ...EXCEPTION_STATUSES]
-    .map((status) => `<div><dt>${escapeHtml(status)}</dt><dd>${escapeHtml(STATUS_DESCRIPTIONS[status] || "")}</dd></div>`)
-    .join("");
 }
 
 /* ------------------------------------------------------------------ */

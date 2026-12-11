@@ -1,8 +1,7 @@
 /**
  * Instant answers for the help widget.
  * Each topic has a short question (shown as a suggestion), an answer, and
- * keywords used to match what a visitor types. Keep the wording in step with
- * the FAQ section on the homepage.
+ * keywords used to match what a visitor types.
  */
 export const HELP_TOPICS = [
   {
